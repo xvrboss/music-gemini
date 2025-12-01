@@ -1,0 +1,1080 @@
+body {
+  background-color: #000000; /* AMOLED Black */
+  margin: 0;
+  font-family: 'Pixelated MS Sans Serif', Arial, sans-serif;
+  height: 100vh;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+  color: #fff; /* Default text white */
+}
+
+/* Prevent horizontal scroll across the whole document and ensure content clamps to viewport */
+html, body {
+  max-width: 100vw;
+  overflow-x: hidden !important;
+  box-sizing: border-box;
+}
+
+/* Ensure all elements inherit box-sizing to avoid accidental overflow */
+*, *::before, *::after {
+  box-sizing: inherit;
+}
+
+/* Full-width main window for mobile */
+.main-window {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  max-width: 100vw;
+  z-index: 999;
+  flex-shrink: 0;
+  border-radius: 0;
+  overflow: hidden;
+  box-shadow: none;
+  border: none;
+  background: transparent;
+}
+
+/* Make window-body fill the full screen area */
+.window-body {
+  height: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  overflow: auto;
+  background: transparent;
+  /* Avoid horizontal scroll from children padding/margins */
+  max-width: 100%;
+  width: 100%;
+}
+
+/* Constrain large fixed-size popups and bottom sheets to viewport width and remove horizontal overflow */
+.android-bottomsheet {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: -100%;
+  height: 60vh;
+  max-height: 70vh;
+  margin: 0 auto;
+  width: 100%;
+  max-width: 100vw;
+  border-top-left-radius: 12px;
+  border-top-right-radius: 12px;
+  transition: bottom 260ms ease;
+  z-index: 1001;
+  box-shadow: 0 -8px 24px rgba(0,0,0,0.85);
+  background: #050505;
+  overflow-x: hidden;
+}
+
+/* Make sound bank window responsive and centered without causing horizontal overflow */
+.sound-bank-window {
+  position: fixed;
+  top: 50px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(100% - 32px);
+  max-width: 720px;
+  height: auto;
+  max-height: 80vh;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 4px 4px 20px rgba(0,0,0,0.7);
+  overflow-x: hidden;
+}
+
+/* Ensure network window can't create horizontal overflow */
+.network-window {
+  width: calc(100% - 40px);
+  max-width: 400px;
+  z-index: 9;
+  height: auto;
+  max-height: 80vh; /* Taller but not overflowing horizontally */
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+}
+
+/* Prevent images and canvas from exceeding container */
+img, canvas, #album-art, #visualizer, #art-modal img {
+  max-width: 100%;
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Ensure toolbars and rows never exceed viewport width */
+.android-grid, .field-row, .controls-area, .display-area, .audio-settings-row, .android-row-three {
+  max-width: 100%;
+  width: 100%;
+  overflow-x: hidden;
+}
+
+/* Make sure elements with fixed widths are responsive */
+.title-bar-text, .title-bar-controls, .android-actions {
+  max-width: 100%;
+  overflow: hidden;
+}
+
+/* Reduce left/right margins/padding that might cause overflow on tiny screens */
+.window-body, .album-art-container, .track-info, .sound-bank-window .window-body {
+  padding-left: 10px;
+  padding-right: 10px;
+}
+
+/* Keep cursor container within viewport */
+#cursor-container {
+  left: 0;
+  right: 0;
+  width: 100vw;
+  max-width: 100vw;
+  overflow: hidden;
+}
+
+/* Ensure long text fields wrap instead of expanding horizontally */
+input[type="text"], textarea, select, .inst-name, .song-header span {
+  white-space: normal;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+
+/* Keep network/song items from expanding horizontally */
+.song-item, .instrument-item {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+/* small screens tweaks */
+@media (max-width: 420px) {
+  .big-btn { min-width: 100px; padding: 10px; font-size: 14px; }
+  #visualizer { height: 70px; }
+  .album-art-container { height: 200px; }
+  #console-log { font-size: 12px; }
+  body { -webkit-font-smoothing: antialiased; }
+  .sound-bank-window, .network-window {
+    left: 8px;
+    right: 8px;
+    transform: none;
+    width: calc(100% - 16px);
+  }
+}
+
+/* Tone down the 98.css window framing by removing heavy borders on inner panels */
+.sunken-panel {
+  border: 1px solid rgba(255,255,255,0.06);
+  box-shadow: none;
+  background: rgba(255,255,255,0.01);
+}
+
+/* Title bar adjustments for full-bleed look */
+.android-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 14px;
+  background: linear-gradient(180deg, rgba(0,0,0,0.9), rgba(0,0,0,0.8));
+  color: #ffffff;
+}
+
+/* Ensure album container and other blocks visually fit full-screen theme */
+.album-art-container {
+  width: 100%;
+  height: 220px;
+  background: linear-gradient(180deg,#000000,#040404);
+  border-radius: 6px;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-shrink: 0;
+  overflow: hidden; 
+  box-shadow: 0 4px 24px rgba(0,0,0,0.7);
+}
+
+/* Make bottom sheets sit above the full-screen main window cleanly */
+.android-bottomsheet {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: -100%;
+  height: 60vh;
+  max-height: 70vh;
+  margin: 0 auto;
+  width: 100%;
+  border-top-left-radius: 12px;
+  border-top-right-radius: 12px;
+  transition: bottom 260ms ease;
+  z-index: 1001;
+  box-shadow: 0 -8px 24px rgba(0,0,0,0.85);
+  background: #050505;
+}
+
+/* Remove outer decorative borders on main layout elements to minimize boxed feeling */
+.title-bar, .window-body {
+  border: none;
+}
+
+/* small tweak: make the title subtitle compact */
+.title-bar-text div {
+  display: inline-block;
+}
+
+/* Android top bar */
+.android-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 10px;
+}
+
+/* Neon cyan button style */
+.android-actions button, .title-bar-controls button,
+.big-btn, .preview-btn, .song-actions button, .controls-area button {
+  font-size: 16px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: linear-gradient(180deg,#00f0ff,#00b8d9); /* neon cyan */
+  color: #000; /* black text on cyan buttons for contrast */
+  border: 2px solid rgba(0,240,255,0.18);
+  box-shadow: 0 6px 18px rgba(0,200,220,0.12), 0 1px 0 rgba(255,255,255,0.02) inset;
+  cursor: pointer;
+  min-height: 44px;
+}
+
+/* Button hover/active */
+.android-actions button:hover, .title-bar-controls button:hover,
+.big-btn:hover, .preview-btn:hover, .song-actions button:hover, .controls-area button:hover {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+}
+
+/* Focus and active states */
+.android-actions button:active, .title-bar-controls button:active,
+.big-btn:active, .preview-btn:active {
+  transform: translateY(0);
+  box-shadow: 0 3px 10px rgba(0,200,220,0.14);
+}
+
+/* Larger touch targets throughout */
+button, input[type="range"], select, textarea {
+  min-height: 44px;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: rgba(0,0,0,0.1);
+  color: #fff;
+}
+
+/* Inputs: dark fields with subtle border */
+input, select, textarea {
+  background: #0a0a0a;
+  border: 1px solid rgba(255,255,255,0.06);
+  color: #ffffff;
+  border-radius: 8px;
+  padding: 8px;
+}
+
+/* Range inputs (sliders) bright white thumb and track */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 28px;
+  background: transparent;
+}
+
+/* Webkit slider track */
+input[type="range"]::-webkit-slider-runnable-track {
+  height: 6px;
+  background: rgba(255,255,255,0.12);
+  border-radius: 6px;
+}
+
+/* Webkit slider thumb */
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 2px solid #00f0ff;
+  box-shadow: 0 2px 6px rgba(0,240,255,0.14);
+  margin-top: -6px; /* center */
+  cursor: pointer;
+}
+
+/* Firefox */
+input[type="range"]::-moz-range-track {
+  height: 6px;
+  background: rgba(255,255,255,0.12);
+  border-radius: 6px;
+}
+input[type="range"]::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  background: #ffffff;
+  border: 2px solid #00f0ff;
+  border-radius: 50%;
+  box-shadow: 0 2px 6px rgba(0,240,255,0.14);
+}
+
+/* Grid for compact mobile rows */
+.android-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+
+/* Adjust display area to stack nicely */
+.display-area {
+  display: flex;
+  gap: 12px;
+  flex-direction: column;
+  height: auto;
+}
+
+/* Visualizer larger and responsive */
+#visualizer {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 80px;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0.98;
+}
+
+/* Track info stacks under art */
+.track-info {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Make console log taller and more finger-friendly */
+#console-log {
+  flex-grow: 1;
+  width: 100%;
+  resize: none;
+  font-family: monospace;
+  font-size: 13px;
+  background: #000;
+  color: #9efcfd; /* soft cyan text to match neon */
+  border: 2px solid rgba(255,255,255,0.04);
+  padding: 10px;
+  line-height: 1.4;
+}
+
+/* Controls laid out for mobile */
+.controls-area {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+
+.big-btn {
+  padding: 12px 18px;
+  font-size: 16px;
+  font-weight: bold;
+  min-width: 120px;
+  border-radius: 8px;
+}
+
+/* Bottom-sheet style popups */
+.android-bottomsheet {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: -100%;
+  height: 60vh;
+  max-height: 70vh;
+  margin: 0 auto;
+  width: 100%;
+  max-width: 720px;
+  border-top-left-radius: 12px;
+  border-top-right-radius: 12px;
+  transition: bottom 260ms ease;
+  z-index: 999;
+  box-shadow: 0 -8px 24px rgba(0,0,0,0.4);
+  background: #050505;
+}
+
+/* Status bar and settings compressed */
+.audio-settings-row.android-settings {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 8px 0;
+  flex-wrap: wrap;
+}
+
+/* smaller separators */
+.separator {
+  margin: 12px 0;
+}
+
+/* Album modal hints for touch */
+.modal-hint {
+  margin-top: 12px;
+  color: #fff;
+  font-family: 'Pixelated MS Sans Serif', Arial, sans-serif;
+  text-shadow: 0 1px 0 rgba(0,0,0,0.8);
+}
+
+/* Improve instrument list touch rows */
+.instrument-item {
+  padding: 10px;
+  font-size: 15px;
+  gap: 8px;
+  color: #fff;
+}
+
+/* Make network list full height scrollable */
+.network-window .window-body, .sound-bank-window .window-body {
+  height: calc(60vh - 48px);
+  overflow-y: auto;
+  padding-bottom: 12px;
+}
+
+/* Reduce desktop-only visuals */
+.title-bar-text img { image-rendering: pixelated; }
+
+/* Media tweaks */
+@media (min-width: 720px) {
+  .display-area {
+    flex-direction: row;
+    height: 260px;
+  }
+
+  .album-art-container {
+    width: 250px;
+    height: 250px;
+  }
+
+  .android-bottomsheet {
+    left: auto;
+    right: auto;
+    bottom: -100%;
+    width: 420px;
+    border-radius: 8px;
+  }
+}
+
+/* Keep mobile friendly at very small widths */
+@media (max-width: 420px) {
+  .big-btn { min-width: 100px; padding: 10px; font-size: 14px; }
+  #visualizer { height: 70px; }
+  .album-art-container { height: 200px; }
+  #console-log { font-size: 12px; }
+  body { -webkit-font-smoothing: antialiased; }
+}
+
+.network-window {
+  width: 320px;
+  max-width: 95vw;
+  z-index: 9;
+  height: 500px; /* Taller */
+  display: flex;
+  flex-direction: column;
+}
+
+.sound-bank-window {
+  position: fixed;
+  top: 50px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 320px;
+  height: 400px;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 4px 4px 20px rgba(0,0,0,0.7);
+}
+
+.sound-bank-window .window-body {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  overflow: hidden;
+}
+
+.instrument-item {
+  display: flex;
+  align-items: center;
+  padding: 6px;
+  border-bottom: 1px dotted rgba(255,255,255,0.04);
+  font-size: 13px;
+  gap: 8px;
+}
+
+.instrument-item:hover {
+  background: rgba(0,240,255,0.02);
+}
+
+.inst-id {
+  background: rgba(0,0,0,0.6);
+  color: #00f0ff;
+  padding: 2px 6px;
+  min-width: 28px;
+  text-align: center;
+  border-radius: 4px;
+  border: 1px solid rgba(0,240,255,0.08);
+}
+
+.inst-name {
+  flex-grow: 1;
+  font-weight: bold;
+  color: #fff;
+}
+
+.preview-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.preview-btn {
+  min-width: 40px;
+  padding: 6px;
+  cursor: pointer;
+  background: linear-gradient(180deg,#00f0ff,#00b8d9);
+  color: #000;
+  border-radius: 6px;
+  border: 1px solid rgba(0,240,255,0.12);
+}
+
+.network-window .window-body {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  height: 100%;
+  overflow: hidden;
+}
+
+.sunken-panel {
+  border: 1px solid rgba(255,255,255,0.04);
+  background: #060606;
+  flex-grow: 1;
+  overflow-y: auto;
+  padding: 6px;
+}
+
+.network-status {
+  text-align: center;
+  color: rgba(255,255,255,0.6);
+  margin-top: 20px;
+  font-style: italic;
+}
+
+.song-item {
+  border: 1px dotted rgba(255,255,255,0.04);
+  margin-bottom: 6px;
+  padding: 8px;
+  background: linear-gradient(180deg,#070707,#050505);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: #fff;
+  border-radius: 6px;
+}
+
+.song-item:last-child {
+  margin-bottom: 0;
+}
+
+.song-header {
+  font-weight: bold;
+  font-size: 13px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.song-author {
+  font-size: 11px;
+  color: #00f0ff;
+}
+
+.song-meta {
+  font-size: 11px;
+  color: rgba(255,255,255,0.6);
+  margin-bottom: 4px;
+}
+
+.song-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.song-actions button {
+  font-size: 12px;
+  padding: 6px 8px;
+  background: linear-gradient(180deg,#00f0ff,#00b8d9);
+  color: #000;
+  border-radius: 6px;
+  border: 1px solid rgba(0,240,255,0.12);
+}
+
+.instruction-text {
+  margin-bottom: 6px;
+  font-size: 14px; /* Slightly larger text */
+  color: rgba(255,255,255,0.9);
+}
+
+.separator {
+  border-top: 1px solid rgba(255,255,255,0.04);
+  border-bottom: 1px solid rgba(255,255,255,0.02);
+  margin: 12px 0;
+}
+
+.display-area {
+  display: flex;
+  gap: 12px;
+  height: auto;
+}
+
+.album-art-container {
+  background: linear-gradient(180deg,#000,#050505);
+  border: 1px solid rgba(255,255,255,0.04);
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-shrink: 0;
+  overflow: hidden; 
+  border-radius: 8px;
+}
+
+#visualizer {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 60px; /* Taller visualizer */
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0.95;
+}
+
+#album-art {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  image-rendering: pixelated;
+  filter: saturate(1.05) contrast(1.02);
+}
+
+#placeholder-art {
+  color: #00f0ff;
+  font-family: monospace;
+  font-size: 20px;
+}
+
+.track-info {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  justify-content: space-between;
+}
+
+.track-info input {
+  width: 100%;
+  font-size: 13px;
+  padding: 6px;
+  color: #fff;
+  background: #070707;
+  border: 1px solid rgba(255,255,255,0.04);
+  border-radius: 6px;
+}
+
+#console-log {
+  flex-grow: 1;
+  width: 100%;
+  resize: none;
+  font-family: monospace;
+  font-size: 12px;
+  background: #000;
+  color: #9efcfd;
+  border: 1px solid rgba(255,255,255,0.04);
+  padding: 8px;
+  line-height: 1.3;
+}
+
+.controls-area {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.playback-controls, .action-controls {
+  display: flex;
+  gap: 8px;
+}
+
+.big-btn {
+  padding: 8px 14px;
+  font-size: 14px;
+  font-weight: bold;
+  min-width: 90px;
+  border-radius: 8px;
+}
+
+.controls-area button {
+  min-width: 70px;
+  padding: 6px 10px;
+}
+
+/* Audio settings row */
+.audio-settings-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px;
+  background: transparent;
+  border: none;
+  margin-bottom: 6px;
+}
+
+select {
+    font-family: 'Pixelated MS Sans Serif', Arial, sans-serif;
+    font-size: 12px;
+    padding: 6px;
+    color: #fff;
+    background: #0b0b0b;
+    border-radius: 6px;
+}
+
+fieldset {
+    font-family: 'Pixelated MS Sans Serif', Arial, sans-serif;
+    font-size: 12px;
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.04);
+    padding: 8px;
+    border-radius: 6px;
+}
+
+textarea {
+    resize: vertical;
+    background: #070707;
+    color: #fff;
+    border-radius: 6px;
+}
+
+/* Timeline Slider Styles */
+#timeline-input {
+    width: 100%;
+}
+
+.volume-slider {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  flex-grow: 1;
+  justify-content: flex-end;
+}
+
+/* Loading Overlay */
+#loading-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.85);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 5;
+  text-align: center;
+  padding: 10px;
+  box-sizing: border-box;
+}
+
+#loading-text {
+  margin-bottom: 8px;
+  font-weight: bold;
+  color: #fff;
+}
+
+.progress-container {
+  width: 80%;
+  height: 20px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.04);
+  position: relative;
+  border-radius: 6px;
+}
+
+.progress-bar {
+  background: linear-gradient(90deg,#00f0ff,#00b8d9);
+  height: 100%;
+  width: 0%;
+  transition: width 0.3s;
+  border-radius: 6px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Album Art Modal */
+#art-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.95);
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  backdrop-filter: blur(4px);
+}
+
+#art-modal img {
+  max-width: 90%;
+  max-height: 80vh;
+  box-shadow: 0 0 30px rgba(0,240,255,0.08);
+  border: 4px solid rgba(255,255,255,0.04);
+  image-rendering: pixelated;
+}
+
+.modal-hint {
+  margin-top: 15px;
+  color: #fff;
+  font-family: 'Pixelated MS Sans Serif', Arial, sans-serif;
+  text-shadow: 0 1px 0 rgba(0,0,0,0.8);
+}
+
+#cursor-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 9999;
+  overflow: hidden;
+}
+
+/* Multiplayer Cursors */
+.multiplayer-cursor {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  transition: none; /* JS handles interpolation now */
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  will-change: transform;
+}
+
+.cursor-icon {
+  max-width: 32px;
+  max-height: 32px;
+  width: auto;
+  height: auto;
+  image-rendering: pixelated;
+  filter: drop-shadow(1px 1px 0 rgba(0,0,0,0.8));
+}
+
+.cursor-name {
+  background: #00f0ff;
+  color: #000;
+  padding: 2px 6px;
+  font-size: 11px;
+  border: 1px solid rgba(0,0,0,0.3);
+  margin-left: 8px; /* Offset from pointer tip */
+  margin-top: 2px;
+  white-space: nowrap;
+  font-family: 'Pixelated MS Sans Serif', Arial, sans-serif;
+  box-shadow: 0 4px 12px rgba(0,240,255,0.06);
+  border-radius: 6px;
+  animation: boil 0.18s steps(2) infinite;
+}
+
+@keyframes boil {
+  0% { transform: translate(0, 0); }
+  25% { transform: translate(1px, 1px); }
+  50% { transform: translate(-1px, 0); }
+  75% { transform: translate(0, -1px); }
+  100% { transform: translate(0, 0); }
+}
+
+/* Watermark: prominent, neon-cyan, subtle glow, non-interactive */
+#watermark {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 10010;
+  pointer-events: none;
+  font-family: 'Pixelated MS Sans Serif', Arial, sans-serif;
+  color: #00f0ff;
+  background: rgba(0,0,0,0.45);
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  box-shadow: 0 8px 40px rgba(0,240,255,0.12), 0 1px 0 rgba(255,255,255,0.02) inset;
+  border: 1px solid rgba(0,240,255,0.12);
+  mix-blend-mode: screen;
+  backdrop-filter: blur(6px) saturate(120%);
+  transform: translateZ(0);
+}
+
+/* Slightly larger watermark on wider screens */
+@media (min-width: 720px) {
+  #watermark {
+    font-size: 16px;
+    padding: 10px 14px;
+    right: 22px;
+    bottom: 22px;
+  }
+}
+
+/* Compact watermark on very small screens to avoid overlap */
+@media (max-width: 360px) {
+  #watermark {
+    font-size: 12px;
+    padding: 6px 8px;
+    right: 10px;
+    bottom: 10px;
+  }
+}
+
+@media (max-width: 750px) {
+  body {
+    align-items: center;
+    flex-direction: column;
+    height: auto;
+    overflow-y: auto;
+  }
+  
+  .network-window {
+    width: 400px;
+    height: 300px;
+  }
+}
+
+@media (max-width: 450px) {
+  .display-area {
+    flex-direction: column;
+    height: auto;
+  }
+
+  .album-art-container {
+    width: 100%;
+    height: 250px;
+  }
+
+  #console-log {
+    height: 80px;
+  }
+
+  .main-window {
+    max-height: 98vh;
+    overflow-y: auto;
+  }
+}
+
+/* Layout helper for the three-column row: timeline, art style, quality */
+.android-row-three {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  width: 100%;
+  box-sizing: border-box;
+  flex-wrap: nowrap;
+}
+
+/* Ensure children can shrink properly on narrow screens */
+.android-row-three > div {
+  min-width: 0;
+}
+
+/* Make range inside the row flexible so it sits beside the selects */
+.android-row-three input[type="range"] {
+  width: 100%;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+/* On very small screens allow wrapping for usability */
+@media (max-width: 420px) {
+  .android-row-three {
+    flex-wrap: wrap;
+  }
+}
+
+/* Bass border around album art that pulses with low frequencies */
+#bass-border {
+  position: absolute;
+  inset: 6px; /* sits just inside the art container */
+  border-radius: 10px;
+  pointer-events: none;
+  z-index: 4;
+  box-shadow: 0 0 0 2px rgba(0,240,255,0.06) inset;
+  transition: box-shadow 120ms linear, transform 120ms linear;
+  mix-blend-mode: screen;
+  border: 2px solid rgba(0,240,255,0.06);
+  will-change: box-shadow, transform;
+}
+
+/* Decorative shapes overlay for album art */
+#art-shapes {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* Individual shape styles */
+.art-shape {
+  position: absolute;
+  opacity: 0.12;
+  transform-origin: center;
+  filter: blur(0.6px);
+  mix-blend-mode: screen;
+  will-change: transform, opacity;
+}
+
+.art-shape.shape-circle { border-radius: 50%; background: radial-gradient(circle at 30% 30%, rgba(0,240,255,0.9), rgba(0,200,220,0.6)); }
+.art-shape.shape-oval { border-radius: 50% / 30%; background: linear-gradient(90deg, rgba(0,200,255,0.85), rgba(0,150,200,0.5)); }
+.art-shape.shape-rect { border-radius: 8px; background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(0,240,255,0.06)); }
+.art-shape.shape-ring {
+  border-radius: 50%;
+  background: transparent;
+  box-shadow: inset 0 0 20px rgba(0,240,255,0.18);
+  border: 1px solid rgba(0,240,255,0.06);
+}
+
+/* Smaller shapes get subtle motion */
+@keyframes artShapeFloat {
+  0% { transform: translateY(0) rotate(0deg) scale(1); opacity: 0.12; }
+  50% { transform: translateY(-6px) rotate(6deg) scale(1.03); opacity: 0.16; }
+  100% { transform: translateY(0) rotate(0deg) scale(1); opacity: 0.12; }
+}
+
+/* ensure overlay doesn't overflow on small displays */
+.album-art-container #art-shapes { pointer-events: none; }
+
+/* tweak z-index ordering so shapes sit under visualizer but above art */
+#album-art { position: relative; z-index: 2; }
+#visualizer { z-index: 6; }

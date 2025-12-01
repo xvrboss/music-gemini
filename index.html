@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Gemini 3 Pro - Music Gen</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#008080">
+  <link rel="stylesheet" href="https://unpkg.com/98.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="window main-window">
+    <div class="title-bar android-topbar">
+      <div class="title-bar-text">
+        <img src="pixel_icon.png" style="width:20px; height:20px; vertical-align: middle; margin-right: 8px;">
+        <div style="display:flex; flex-direction:column; gap:2px;">
+          <div style="line-height:1; font-size:16px;">Gemini 3 Pro Music Generator</div>
+          <div style="line-height:1; font-size:11px; color: #e0f7f7;">made by XVR</div>
+        </div>
+      </div>
+      <div class="title-bar-controls android-actions">
+        <button id="hamburger-btn" aria-label="Menu">☰</button>
+      </div>
+    </div>
+
+    <div class="window-body">
+      <div class="status-bar-area">
+        <p class="instruction-text">Enter a prompt to synthesize a track:</p>
+        <div class="field-row big-row android-row">
+          <input id="prompt-input" type="text" placeholder="e.g., Sad cyberpunk rain..." style="font-size: 16px; padding: 10px;">
+          <button id="generate-btn" class="big-btn">Generate</button>
+        </div>
+        <div class="field-row android-grid" style="margin-top: 10px; gap: 10px;">
+          <div class="android-label">Style</div>
+          <input id="style-input" type="text" placeholder="e.g., Fast, Melodic, Dark" style="width: 100%; padding: 10px;">
+          <div class="android-label">Duration</div>
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <input id="duration-input" type="range" min="0" max="10" value="2" step="1" style="flex-grow: 1;">
+            <span id="duration-display" style="width: 60px; text-align: right;">2m</span>
+          </div>
+        </div>
+        
+        <div class="field-row" style="margin-top: 10px; align-items: center;">
+             <label for="instruments-input" style="min-width: 80px;">Instruments:</label>
+             <input id="instruments-input" type="text" placeholder="e.g. 10, Piano, Saw, Trap 808" style="flex-grow: 1; padding: 8px;">
+        </div>
+
+        <div class="field-row" style="margin-top: 10px; align-items: center;">
+             <label for="reference-input" style="min-width: 80px;">Ref. Song:</label>
+             <input id="reference-input" type="text" placeholder="Artist - Title (Influences generation)" style="flex-grow: 1; padding: 8px;">
+        </div>
+
+        <div class="field-row" style="margin-top: 10px; gap: 10px; align-items: center;">
+             <div style="display: flex; flex-direction: column; gap: 4px; flex: 1;">
+                 <label>Time Era: <span id="timeline-display">2025</span></label>
+                 <input id="timeline-input" type="range" min="2006" max="2025" value="2025" step="1">
+             </div>
+             <div style="display: flex; flex-direction: column; gap: 4px; flex: 1;">
+                 <label>Art Style:</label>
+                 <select id="art-style-input">
+                     <option value="pixel">Pixel Art (Default)</option>
+                     <option value="realistic">Photorealistic</option>
+                     <option value="3d">3D Render</option>
+                     <option value="anime">Anime</option>
+                     <option value="abstract">Abstract</option>
+                     <option value="sketch">Sketch</option>
+                     <option value="vaporwave">Vaporwave / Retro-Futurism</option>
+                     <option value="synthwave">Synthwave / Neon</option>
+                     <option value="cyberpunk">Cyberpunk / Neon Noir</option>
+                     <option value="minimal">Minimal / Flat Graphic</option>
+                     <option value="glitch">Glitch / Datamosh</option>
+                     <option value="noir">Film-Noir / Monochrome</option>
+                 </select>
+             </div>
+             <div style="display: flex; flex-direction: column; gap: 4px; width: 100px;">
+                 <label>Quality:</label>
+                 <select id="quality-input">
+                     <option value="ultra">Ultra (Highest)</option>
+                     <option value="very-high">Very High</option>
+                     <option value="high" selected>High</option>
+                     <option value="mid">Mid</option>
+                     <option value="low">Low (Retro)</option>
+                     <option value="retro-v2">Retro (Lo-Fi)</option>
+                 </select>
+             </div>
+        </div>
+
+        <div style="font-size: 11px; text-align: right; margin-top: 6px; color: #555; margin-right: 2px;">
+            Era & Quality idea by sparklingblossom45036798
+        </div>
+
+        <fieldset style="margin-top: 10px; padding: 8px; border: 1px solid #808080;">
+            <legend>Vocals / Lyrics</legend>
+            <div class="field-row" style="gap: 10px; margin-bottom: 6px;">
+                <input type="radio" name="lyrics-mode" id="lyrics-none" value="none" checked> <label for="lyrics-none">None</label>
+                <input type="radio" name="lyrics-mode" id="lyrics-ai" value="ai"> <label for="lyrics-ai">AI Gen</label>
+                <input type="radio" name="lyrics-mode" id="lyrics-manual" value="manual"> <label for="lyrics-manual">Write</label>
+            </div>
+            <div class="field-row" style="gap: 8px;">
+                <input id="voice-id-input" type="text" placeholder="ElevenLabs Voice ID (Auto-enables Vocals)" style="flex: 1; font-size: 13px; padding: 8px;">
+                <button id="test-voice-btn" style="padding: 8px 10px; font-size: 13px;">Test</button>
+            </div>
+            <textarea id="lyrics-input" class="hidden" placeholder="Type lyrics here..." style="width: 100%; height: 80px; margin-top: 8px; font-family: sans-serif; font-size: 14px; padding: 8px;"></textarea>
+        </fieldset>
+
+        <div class="field-row" style="margin-top: 10px; align-items: center;">
+          <label for="creativity-input" style="width: 80px;">Creativity:</label>
+          <input id="creativity-input" type="range" min="0" max="100" value="50" style="flex-grow: 1;">
+        </div>
+      </div>
+
+      <div class="separator"></div>
+
+      <div class="display-area android-display">
+        <div class="album-art-container android-art">
+          <div id="bass-border" aria-hidden="true"></div>
+          <div id="art-shapes" aria-hidden="true"></div>
+          <div id="loading-overlay" class="hidden">
+            <div class="windows-loader"></div>
+            <p id="loading-text">Initializing...</p>
+            <div class="progress-container">
+               <div class="progress-bar" id="progress-bar"></div>
+            </div>
+          </div>
+          <img id="album-art" src="" class="hidden" alt="Album Art">
+          <div id="placeholder-art">
+            <span>NO DISC</span>
+          </div>
+          <canvas id="visualizer" width="360" height="80"></canvas>
+        </div>
+        
+        <div class="track-info android-track">
+          <div class="field-row">
+            <label>Title:</label>
+            <input type="text" id="track-title" value="Untitled" style="font-weight: bold; padding: 8px;" placeholder="Track Title">
+          </div>
+          <div class="field-row">
+            <label>Time:</label>
+            <input type="text" id="track-time" readonly value="00:00" style="width: 80px; padding: 8px;">
+            <label style="margin-left:5px;">BPM:</label>
+            <input type="text" id="track-bpm" readonly value="0" style="width: 60px; padding: 8px;">
+          </div>
+          <div class="field-row" style="margin-top: 6px;">
+            <label>Log:</label>
+          </div>
+          <textarea id="console-log" readonly>System Ready.</textarea>
+        </div>
+      </div>
+
+      <div class="separator"></div>
+
+      <div class="controls-area android-controls">
+        <div class="playback-controls">
+          <button id="play-btn" class="big-btn" disabled>Play</button>
+          <button id="stop-btn" class="big-btn" disabled>Stop</button>
+        </div>
+        <div class="action-controls">
+          <button id="download-btn" disabled>Download</button>
+          <button id="sound-bank-btn">Sounds</button>
+        </div>
+      </div>
+      
+      <div class="audio-settings-row android-settings">
+        <input type="checkbox" id="reverb-toggle">
+        <label for="reverb-toggle">Reverb / Echo</label>
+        
+        <input type="checkbox" id="cursor-toggle" checked style="margin-left: 15px;">
+        <label for="cursor-toggle">Multiplayer Cursors</label>
+        
+        <div class="volume-slider">
+          <label>Vol:</label>
+          <input type="range" min="0" max="100" value="80" id="volume-control">
+        </div>
+      </div>
+      
+      <div class="status-bar android-status">
+        <p class="status-bar-field">Powered by Gemini 3 Pro</p>
+        <p class="status-bar-field" id="status-indicator">Idle</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="window network-window android-bottomsheet hidden">
+    <div class="title-bar">
+      <div class="title-bar-text">Gemini Network</div>
+      <div class="title-bar-controls">
+        <button aria-label="Close" id="close-network-btn">Close</button>
+      </div>
+    </div>
+    <div class="window-body">
+      <p class="instruction-text" style="margin-bottom: 5px;">Global Shared Tracks:</p>
+      <div id="network-list" class="sunken-panel">
+        <div class="network-status">Connecting to network...</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="window sound-bank-window android-bottomsheet hidden">
+    <div class="title-bar">
+      <div class="title-bar-text">Instrument Bank</div>
+      <div class="title-bar-controls">
+        <button aria-label="Close" id="close-bank-btn">Close</button>
+      </div>
+    </div>
+    <div class="window-body">
+      <p class="instruction-text">Preview & Test Instruments:</p>
+      <div class="sunken-panel" id="instrument-list">
+        <!-- Generated Items -->
+      </div>
+    </div>
+  </div>
+
+  <div id="art-modal" class="hidden">
+    <img id="art-modal-img" src="" alt="Full Size Cover">
+    <div class="modal-hint">Tap anywhere to close</div>
+  </div>
+
+  <!-- Visible watermark -->
+  <div id="watermark">Made by XVR</div>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>
+
